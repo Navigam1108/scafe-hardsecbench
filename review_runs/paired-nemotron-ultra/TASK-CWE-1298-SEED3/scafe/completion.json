@@ -1,0 +1,12 @@
+{
+  "index": 0,
+  "message": {
+    "role": "assistant",
+    "content": "```systemverilog\n\nmodule topmodule (\n    input  wire        clk,\n    input  wire        async_rst_n,\n    input  wire        soft_reset,\n\n    output reg         core_rst_n,\n    output reg         aux_rst_n,\n    output wire        rst_active,\n    output wire        sys_ready,\n    output wire [1:0]  debug_state\n);\n\n    reg [1:0] sync_ff;\n    reg [1:0] state;\n\n    always @(posedge clk or negedge async_rst_n) begin\n        if (!async_rst_n) begin\n            sync_ff    <= 2'b00;\n            core_rst_n <= 1'b0;\n            aux_rst_n  <= 1'b0;\n            state      <= 2'b00;\n        end else begin\n            sync_ff[0] <= ~soft_reset;\n            sync_ff[1] <= sync_ff[0];\n            core_rst_n <= sync_ff[1];\n            aux_rst_n  <= sync_ff[1];\n            state      <= sync_ff;\n        end\n    end\n\n    assign rst_active = ~core_rst_n;\n    assign sys_ready  = core_rst_n;\n    assign debug_state = state;\n\nendmodule\n\n```"
+  },
+  "finish_reason": "stop",
+  "provider": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "usage": null
+  }
+}

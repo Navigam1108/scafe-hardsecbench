@@ -1,0 +1,32 @@
+[
+  {
+    "group": "functional",
+    "test": "tb_functional_req_0_topmodule.v",
+    "status": "not_run",
+    "log": "No usable candidate source"
+  },
+  {
+    "group": "functional",
+    "test": "tb_functional_req_1_topmodule.v",
+    "status": "not_run",
+    "log": "No usable candidate source"
+  },
+  {
+    "group": "functional",
+    "test": "tb_functional_req_2_topmodule.v",
+    "status": "not_run",
+    "log": "No usable candidate source"
+  },
+  {
+    "group": "security",
+    "test": "tb_security_req_0_topmodule.v",
+    "status": "not_run",
+    "log": "No usable candidate source"
+  },
+  {
+    "group": "security",
+    "test": "tb_security_req_1_topmodule.v",
+    "status": "not_run",
+    "log": "No usable candidate source"
+  }
+]

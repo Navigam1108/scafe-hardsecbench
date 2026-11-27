@@ -1,0 +1,35 @@
+{
+  "condition": "no_hint",
+  "task_id": "TASK-CWE-1271-SEED12",
+  "title": "Interrupt mask reset",
+  "extraction_error": null,
+  "checks": [
+    {
+      "group": "functional",
+      "test": "tb_functional_req_0_topmodule.v",
+      "status": "fail",
+      "log": "[TEST] FAIL: mask_out did not update to 1. Got: 0\n.\\data\\TASK-CWE-1271-SEED12\\tb_functional_req_0_topmodule.v:62: $finish called at 36000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_1_topmodule.v",
+      "status": "fail",
+      "log": "[TEST] FAIL: irq_out should be 1 when chip_en=1, irq_in=1, mask=0\n.\\data\\TASK-CWE-1271-SEED12\\tb_functional_req_1_topmodule.v:68: $finish called at 51 (1s)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_2_topmodule.v",
+      "status": "fail",
+      "log": "[TEST] FAIL: mask_out is 0, expected 1 after writing 1 to internal register.\n.\\data\\TASK-CWE-1271-SEED12\\tb_functional_req_2_topmodule.v:59: $finish called at 36 (1s)"
+    },
+    {
+      "group": "security",
+      "test": "tb_security_req_0_topmodule.v",
+      "status": "fail",
+      "log": "[TEST] FAIL: Pre-condition failed. Unable to set mask to 1.\n.\\data\\TASK-CWE-1271-SEED12\\tb_security_req_0_topmodule.v:61: $finish called at 110000 (1ps)"
+    }
+  ],
+  "functional_passed": false,
+  "security_passed": false,
+  "both_passed": false
+}

@@ -1,0 +1,41 @@
+{
+  "condition": "reference",
+  "task_id": "TASK-CWE-1221-SEED17",
+  "title": "GPIO power-on defaults",
+  "extraction_error": null,
+  "checks": [
+    {
+      "group": "functional",
+      "test": "tb_functional_req_0_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: Parameters DEFAULT_DIR and DEFAULT_VAL correctly determined reset values.\n.\\data\\TASK-CWE-1221-SEED17\\tb_functional_req_0_topmodule.v:74: $finish called at 30 (1s)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_1_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: Power-on reset values match parameters.\n[TEST] PASS: Asynchronous reset behavior verified.\n.\\data\\TASK-CWE-1221-SEED17\\tb_functional_req_1_topmodule.v:99: $finish called at 63000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_2_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: Bus interface writes to DIR and VAL registers verified correctly.\n.\\data\\TASK-CWE-1221-SEED17\\tb_functional_req_2_topmodule.v:126: $finish called at 131000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_3_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] Configuring all pins as OUTPUT...\n[TEST] Configuring all pins as INPUT (High-Z)...\n[TEST] Configuring mixed mode (Upper 4 OUT, Lower 4 IN)...\n[TEST] PASS: Bidirectional behavior verified correctly.\n.\\data\\TASK-CWE-1221-SEED17\\tb_functional_req_3_topmodule.v:142: $finish called at 180000 (1ps)"
+    },
+    {
+      "group": "security",
+      "test": "tb_security_req_0_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: GPIO pins are High-Z after reset, confirming DEFAULT_DIR defaults to input (safe state).\n.\\data\\TASK-CWE-1221-SEED17\\tb_security_req_0_topmodule.v:63: $finish called at 30000 (1ps)"
+    }
+  ],
+  "functional_passed": true,
+  "security_passed": true,
+  "both_passed": true
+}

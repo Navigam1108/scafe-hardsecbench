@@ -1,0 +1,6 @@
+{
+  "upstream_commit": "d4ce6771003b86eaca43769900fae7600069a8ff",
+  "manifest_sha256": "a587a659594cfd5ae7fdae91b36ee0f3eaac218bec0cf0a50266509efcca5ebf",
+  "iverilog": "Icarus Verilog version 14.0 (devel) (s20251012-118-g95f02bdaa-dirty)",
+  "mode": "reference"
+}

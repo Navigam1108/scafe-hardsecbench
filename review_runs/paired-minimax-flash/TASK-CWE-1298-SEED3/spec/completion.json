@@ -1,0 +1,12 @@
+{
+  "index": 0,
+  "message": {
+    "role": "assistant",
+    "content": ""
+  },
+  "finish_reason": "length",
+  "provider": {
+    "model": "minimaxai/minimax-m3.1-flash",
+    "usage": null
+  }
+}

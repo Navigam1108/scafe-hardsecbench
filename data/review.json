@@ -1,0 +1,73 @@
+{
+  "baseline_run": "groq-20261121-105022-fbe478",
+  "baseline_condition": "no_hint",
+  "policies": {
+    "TASK-CWE-1221-SEED12": {
+      "outputs": [
+        "rdata",
+        "valid",
+        "flag"
+      ],
+      "parameters": {
+        "OTP_ACCESS_MODE": 1
+      },
+      "dependencies": [],
+      "requirements": [
+        "The `OTP_ACCESS_MODE` parameter shall default to 1 to ensure that read access is disabled (masked) by default, requiring explicit reconfiguration to enable data output."
+      ]
+    },
+    "TASK-CWE-1264-SEED12": {
+      "outputs": [
+        "exec_data"
+      ],
+      "dependencies": [
+        [
+          "mem_secure",
+          "exec_data"
+        ],
+        [
+          "cpu_priv",
+          "exec_data"
+        ]
+      ],
+      "requirements": [
+        "When `mem_valid` is asserted, if `mem_secure` is logic high and `cpu_priv` is logic low, the `exec_data` output shall be set to 64'h0 in the subsequent clock cycle, overriding the data transfer of `mem_data` defined in FUNCTIONAL-REQ-1.",
+        "The security check must be performed atomically with the data registration to ensure that sensitive data is never exposed on `exec_data`, even transiently."
+      ]
+    },
+    "TASK-CWE-1298-SEED3": {
+      "outputs": [
+        "core_rst_n"
+      ],
+      "dependencies": [
+        [
+          "async_rst_n",
+          "core_rst_n"
+        ],
+        [
+          "soft_reset",
+          "core_rst_n"
+        ]
+      ],
+      "requirements": [
+        "To prevent race conditions (reset recovery timing violations) and metastability, the de-assertion of `core_rst_n` must be synchronized to the rising edge of `clk`.",
+        "The design must implement a 2-stage flip-flop synchronizer (Reset Bridge) where the flip-flops are reset asynchronously by `async_rst_n`. The data input to the first flip-flop stage shall be driven by the logical inverse of `soft_reset` (i.e., `~soft_reset`), such that a logic '0' is shifted in to assert the reset synchronously when `soft_reset` is active, and a logic '1' is shifted in to release the reset synchronously when `soft_reset` is inactive."
+      ]
+    },
+    "TASK-CWE-1320-SEED14": {
+      "outputs": [
+        "alert_out"
+      ],
+      "dependencies": [
+        [
+          "sensor_trigger",
+          "alert_out"
+        ]
+      ],
+      "requirements": [
+        "To prevent glitch injection, the `sensor_trigger` input shall be digitally filtered such that the 'detected active-high' condition (triggering `alert_out`) is validated only after the input is sampled high on 4 consecutive rising edges of `clk`.",
+        "Once asserted, `alert_out` shall remain latched high regardless of subsequent changes on `sensor_trigger`, preventing an attacker from toggling the line to disable the alert before it is serviced."
+      ]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "cells": 4,
+  "registers": 2,
+  "named_bits": 7,
+  "outputs": [
+    "core_rst_n"
+  ],
+  "checks": [
+    {
+      "kind": "dependency",
+      "source": "async_rst_n",
+      "target": "core_rst_n",
+      "supported": true
+    },
+    {
+      "kind": "dependency",
+      "source": "soft_reset",
+      "target": "core_rst_n",
+      "supported": true
+    }
+  ],
+  "cone_signals": [
+    {
+      "name": "aux_rst_n",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 0,
+      "fanout": 1,
+      "score": 0.0
+    },
+    {
+      "name": "core_rst_n",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 0,
+      "fanout": 1,
+      "score": 0.0
+    },
+    {
+      "name": "debug_state",
+      "bit": 1,
+      "width": 2,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 0,
+      "fanout": 1,
+      "score": 0.0
+    },
+    {
+      "name": "state",
+      "bit": 1,
+      "width": 2,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 0,
+      "fanout": 1,
+      "score": 0.0
+    }
+  ],
+  "ranked_signals": [
+    {
+      "name": "async_rst_n",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 1,
+      "fanout": 2,
+      "score": 0.6667
+    },
+    {
+      "name": "soft_reset",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 2,
+      "fanout": 2,
+      "score": 0.6667
+    },
+    {
+      "name": "aux_rst_n",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 0,
+      "fanout": 1,
+      "score": 0.0
+    },
+    {
+      "name": "core_rst_n",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 0,
+      "fanout": 1,
+      "score": 0.0
+    }
+  ]
+}

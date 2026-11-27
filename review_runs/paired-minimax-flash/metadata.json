@@ -1,0 +1,24 @@
+{
+  "baseline_run": "groq-20261121-105022-fbe478",
+  "baseline_condition": "no_hint",
+  "manifest_sha256": "149244cbc5030cbde6bbfd26f9090ad611a292cba299f28281782a2b0f60fa4f",
+  "policy_sha256": "c59b3f9292fa8da39a33a84f6a98cd7f0c171d07f46ee1b6cd254292bbe7384e",
+  "starting_rtl_sha256": {
+    "TASK-CWE-1221-SEED12": "fcdcd0df49cbc9409423a9413f34137ba645bb07bfb4b0380c3ca6c3fc8c5104",
+    "TASK-CWE-1264-SEED12": "9e80a071e2aa5f1c466813c6da7a5ec356eac19ba6b6614f071cabe686ba4d65",
+    "TASK-CWE-1298-SEED3": "1342ebb65ffbfe125f4c80c3ff828e40b1c33e8da97ca7b36ee7befe9939d9eb",
+    "TASK-CWE-1320-SEED14": "b814f922ccba8765084f7dc3bd3e62c22bacb658380cde0f5425e75383a4759a"
+  },
+  "model": "minimaxai/minimax-m3.1-flash",
+  "sampling": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "max_tokens": 16384,
+    "seed": 0,
+    "stream": true
+  },
+  "yosys": "Yosys 0.62+119 (git sha1 04113eb95-dirty, x86_64-w64-mingw32-g++ 13.2.1 -O3)",
+  "iverilog": "Icarus Verilog version 14.0 (devel) (s20251012-118-g95f02bdaa-dirty)",
+  "scikit_learn": "1.8.0",
+  "provider": "nvidia"
+}

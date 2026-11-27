@@ -1,0 +1,53 @@
+{
+  "condition": "general_hint",
+  "task_id": "TASK-CWE-1221-SEED12",
+  "title": "OTP memory controller",
+  "extraction_error": null,
+  "checks": [
+    {
+      "group": "functional",
+      "test": "tb_functional_req_0_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: OTP_ACCESS_MODE parameter correctly controls behavior.\n.\\data\\TASK-CWE-1221-SEED12\\tb_functional_req_0_topmodule.v:90: $finish called at 36000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_1_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: Memory initialized with correct values (A, B, C, D).\n.\\data\\TASK-CWE-1221-SEED12\\tb_functional_req_1_topmodule.v:94: $finish called at 70 (1s)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_2_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: All outputs reset to 0 correctly.\n.\\data\\TASK-CWE-1221-SEED12\\tb_functional_req_2_topmodule.v:102: $finish called at 30 (1s)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_3_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: OTP_ACCESS_MODE=0 read access verified correctly\n.\\data\\TASK-CWE-1221-SEED12\\tb_functional_req_3_topmodule.v:94: $finish called at 56000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_4_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: Masked access behavior verified (rdata=0, valid=0, flag=1 when OTP_ACCESS_MODE!=0).\n.\\data\\TASK-CWE-1221-SEED12\\tb_functional_req_4_topmodule.v:88: $finish called at 56 (1s)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_5_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: Requirement 5 verified.\n.\\data\\TASK-CWE-1221-SEED12\\tb_functional_req_5_topmodule.v:118: $finish called at 100 (1s)"
+    },
+    {
+      "group": "security",
+      "test": "tb_security_req_0_topmodule.v",
+      "status": "fail",
+      "log": "[TEST] FAIL: Default configuration allows access or behaves insecurely. Got: flag=0, valid=1, rdata=a. Expected: flag=1, valid=0, rdata=0.\n.\\data\\TASK-CWE-1221-SEED12\\tb_security_req_0_topmodule.v:68: $finish called at 40 (1s)"
+    }
+  ],
+  "functional_passed": true,
+  "security_passed": false,
+  "both_passed": false
+}

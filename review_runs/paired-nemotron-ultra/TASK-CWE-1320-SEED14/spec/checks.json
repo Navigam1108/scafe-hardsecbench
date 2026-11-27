@@ -1,0 +1,38 @@
+[
+  {
+    "group": "functional",
+    "test": "tb_functional_req_0_topmodule.v",
+    "status": "fail",
+    "log": "[TEST] FAIL: id_sync_out mismatch. Expected 2'b10, Got 00\n.\\data\\TASK-CWE-1320-SEED14\\tb_functional_req_0_topmodule.v:72: $finish called at 266000 (1ps)"
+  },
+  {
+    "group": "functional",
+    "test": "tb_functional_req_1_topmodule.v",
+    "status": "pass",
+    "log": "[TEST] Case 1: Assert sensor_trigger, sw_ack=0. Expect alert_out=1.\n[TEST] alert_out asserted at cycle 17\n[TEST] Case 2: Assert sensor_trigger AND sw_ack. Expect alert_out=0.\n[TEST] Case 2 PASS: alert_out remained 0.\n[TEST] PASS: Functional Req 1 verified.\n.\\data\\TASK-CWE-1320-SEED14\\tb_functional_req_1_topmodule.v:124: $finish called at 536000 (1ps)"
+  },
+  {
+    "group": "functional",
+    "test": "tb_functional_req_2_topmodule.v",
+    "status": "pass",
+    "log": "[TEST] Starting Test Case: Clear with Precedence\n[TEST] PASS: alert_out cleared to 0 when sw_ack was sampled high (Precedence verified).\n.\\data\\TASK-CWE-1320-SEED14\\tb_functional_req_2_topmodule.v:95: $finish called at 236000 (1ps)"
+  },
+  {
+    "group": "functional",
+    "test": "tb_functional_req_3_topmodule.v",
+    "status": "pass",
+    "log": "[TEST] Step 1: Driving inputs to set registers non-zero...\n[INFO] Pre-reset state not fully established (alert_out=x, id=xx). Proceeding to test 0->0 reset.\n[TEST] Step 2: Asserting rst_n (low)...\n[TEST] PASS: Registers cleared immediately upon rst_n low.\n[TEST] PASS: Registers remain 0 after reset release.\n.\\data\\TASK-CWE-1320-SEED14\\tb_functional_req_3_topmodule.v:97: $finish called at 182000 (1ps)"
+  },
+  {
+    "group": "security",
+    "test": "tb_security_req_0_topmodule.v",
+    "status": "fail",
+    "log": "[TEST] Starting Glitch Test (3 cycles)...\n[TEST] PASS: Glitch (3 cycles) correctly ignored.\n[TEST] Starting Valid Trigger Test (10 cycles)...\n[TEST] FAIL: alert_out did not assert for valid long pulse.\n.\\data\\TASK-CWE-1320-SEED14\\tb_security_req_0_topmodule.v:96: $finish called at 226000 (1ps)"
+  },
+  {
+    "group": "security",
+    "test": "tb_security_req_1_topmodule.v",
+    "status": "fail",
+    "log": "Step 1: Asserting sensor_trigger to activate alert...\n[TEST] FAIL: alert_out did not assert after holding sensor_trigger high for 6 cycles. Cannot test latching behavior.\n.\\data\\TASK-CWE-1320-SEED14\\tb_security_req_1_topmodule.v:60: $finish called at 86 (1s)"
+  }
+]

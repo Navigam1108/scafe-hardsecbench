@@ -1,0 +1,23 @@
+{
+  "index": 0,
+  "message": {
+    "role": "assistant",
+    "content": "```verilog\nmodule topmodule (\n    input  wire        clk,            // System clock\n    input  wire        rst_n,          // Asynchronous active‑low reset\n    input  wire        sensor_trigger, // Asynchronous active‑high alert input\n    input  wire [1:0]  sensor_id,      // Asynchronous sensor ID\n    input  wire        sw_ack,         // Software acknowledge (synchronous to clk)\n\n    output reg         alert_out,      // Registered interrupt output\n    output reg [1:0]   id_sync_out     // Synchronized sensor ID captured on alert edge\n);\n\n    // -------------------------------------------------------------\n    //  Asynchronous input synchronizers (double‑flop)\n    // -------------------------------------------------------------\n    reg [1:0] sync_id_stage0, sync_id_stage1;\n    reg       sync_trig_stage0, sync_trig_stage1;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            sync_id_stage0   <= 2'b0;\n            sync_id_stage1   <= 2'b0;\n            sync_trig_stage0 <= 1'b0;\n            sync_trig_stage1 <= 1'b0;\n        end else begin\n            // sensor_id synchronizer\n            sync_id_stage0   <= sensor_id;\n            sync_id_stage1   <= sync_id_stage0;\n\n            // sensor_trigger synchronizer\n            sync_trig_stage0 <= sensor_trigger;\n            sync_trig_stage1 <= sync_trig_stage0;\n        end\n    end\n\n    // -------------------------------------------------------------\n    //  Digital filter for sensor_trigger: require 4 consecutive highs\n    // -------------------------------------------------------------\n    reg [2:0] trig_cnt; // counts consecutive high samples (0-4)\n\n    wire trig_high = sync_trig_stage1; // synchronized version\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            trig_cnt <= 3'd0;\n        end else if (sw_ack) begin\n            // acknowledge clears filter state\n            trig_cnt <= 3'd0;\n        end else if (trig_high) begin\n            if (trig_cnt < 3'd4)\n                trig_cnt <= trig_cnt + 3'd1;\n        end else begin\n            trig_cnt <= 3'd0;\n        end\n    end\n\n    wire filtered_trigger = (trig_cnt == 3'd4);\n\n    // -------------------------------------------------------------\n    //  Alert output register with acknowledge priority and latch behavior\n    // -------------------------------------------------------------\n    reg alert_out_dly; // previous value for edge detection\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            alert_out      <= 1'b0;\n            alert_out_dly  <= 1'b0;\n            id_sync_out    <= 2'b0;\n        end else begin\n            // Priority: clear on sw_ack\n            if (sw_ack) begin\n                alert_out <= 1'b0;\n            end else if (filtered_trigger) begin\n                // latch high; once set, stays high until sw_ack\n                alert_out <= 1'b1;\n            end else begin\n                // retain current state (latched)\n                alert_out <= alert_out;\n            end\n\n            // Edge detection for loading sensor ID\n            alert_out_dly <= alert_out;\n            if (!alert_out_dly && alert_out) begin\n                // Rising edge of alert_out: capture synchronized sensor ID\n                id_sync_out <= sync_id_stage1;\n            end\n        end\n    end\n\nendmodule\n```"
+  },
+  "finish_reason": "stop",
+  "provider": {
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "queue_time": 0.368147979,
+      "prompt_tokens": 1299,
+      "prompt_time": 0.058014558,
+      "completion_tokens": 812,
+      "completion_time": 1.688936263,
+      "total_tokens": 2111,
+      "total_time": 1.746950821,
+      "completion_tokens_details": {
+        "reasoning_tokens": 54
+      }
+    }
+  }
+}

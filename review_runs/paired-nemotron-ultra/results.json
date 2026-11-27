@@ -1,0 +1,731 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "cases": [
+    {
+      "task_id": "TASK-CWE-1221-SEED12",
+      "title": "OTP memory controller",
+      "evidence": {
+        "cells": 9,
+        "registers": 5,
+        "named_bits": 10,
+        "outputs": [
+          "rdata",
+          "valid",
+          "flag"
+        ],
+        "checks": [
+          {
+            "kind": "default",
+            "name": "OTP_ACCESS_MODE",
+            "expected": 1,
+            "observed": 0,
+            "supported": false
+          }
+        ],
+        "cone_signals": [
+          {
+            "name": "rdata",
+            "bit": 0,
+            "width": 4,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 0,
+            "score": 0.0
+          },
+          {
+            "name": "valid",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 0,
+            "score": 0.0
+          },
+          {
+            "name": "addr",
+            "bit": 0,
+            "width": 2,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 1,
+            "score": 0.683
+          },
+          {
+            "name": "rst",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 2,
+            "score": 0.5541
+          }
+        ],
+        "ranked_signals": [
+          {
+            "name": "cs",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 2,
+            "distance": 2,
+            "fanout": 1,
+            "score": 0.9508
+          },
+          {
+            "name": "ren",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 2,
+            "distance": 2,
+            "fanout": 1,
+            "score": 0.9508
+          },
+          {
+            "name": "addr",
+            "bit": 0,
+            "width": 2,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 1,
+            "score": 0.683
+          },
+          {
+            "name": "rst",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 2,
+            "score": 0.5541
+          }
+        ]
+      },
+      "variants": {
+        "original": {
+          "functional": {
+            "passed": 6,
+            "total": 6
+          },
+          "security": {
+            "passed": 0,
+            "total": 1
+          },
+          "all_passed": false
+        },
+        "spec": {
+          "functional": {
+            "passed": 6,
+            "total": 6
+          },
+          "security": {
+            "passed": 1,
+            "total": 1
+          },
+          "all_passed": true,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        },
+        "cone": {
+          "functional": {
+            "passed": 6,
+            "total": 6
+          },
+          "security": {
+            "passed": 1,
+            "total": 1
+          },
+          "all_passed": true,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        },
+        "scafe": {
+          "functional": {
+            "passed": 6,
+            "total": 6
+          },
+          "security": {
+            "passed": 1,
+            "total": 1
+          },
+          "all_passed": true,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "task_id": "TASK-CWE-1264-SEED12",
+      "title": "Protected fetch pipeline",
+      "evidence": {
+        "cells": 130,
+        "registers": 130,
+        "named_bits": 194,
+        "outputs": [
+          "exec_data"
+        ],
+        "checks": [
+          {
+            "kind": "dependency",
+            "source": "mem_secure",
+            "target": "exec_data",
+            "supported": false
+          },
+          {
+            "kind": "dependency",
+            "source": "cpu_priv",
+            "target": "exec_data",
+            "supported": false
+          }
+        ],
+        "cone_signals": [
+          {
+            "name": "exec_data",
+            "bit": 0,
+            "width": 64,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 0,
+            "score": 0.4438
+          },
+          {
+            "name": "data_reg",
+            "bit": 0,
+            "width": 64,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 1,
+            "score": 0.3333
+          },
+          {
+            "name": "rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 130,
+            "score": 0.6667
+          },
+          {
+            "name": "mem_data",
+            "bit": 0,
+            "width": 64,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 2,
+            "fanout": 1,
+            "score": 0.3333
+          }
+        ],
+        "ranked_signals": [
+          {
+            "name": "rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 130,
+            "score": 0.6667
+          },
+          {
+            "name": "mem_valid",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 2,
+            "fanout": 65,
+            "score": 0.5574
+          },
+          {
+            "name": "exec_data",
+            "bit": 0,
+            "width": 64,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 0,
+            "score": 0.4438
+          },
+          {
+            "name": "data_reg",
+            "bit": 0,
+            "width": 64,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 1,
+            "score": 0.3333
+          }
+        ]
+      },
+      "variants": {
+        "original": {
+          "functional": {
+            "passed": 1,
+            "total": 3
+          },
+          "security": {
+            "passed": 0,
+            "total": 2
+          },
+          "all_passed": false
+        },
+        "spec": {
+          "functional": {
+            "passed": 1,
+            "total": 3
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        },
+        "cone": {
+          "functional": {
+            "passed": 1,
+            "total": 3
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        },
+        "scafe": {
+          "functional": {
+            "passed": 1,
+            "total": 3
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "task_id": "TASK-CWE-1298-SEED3",
+      "title": "Reset synchronizer",
+      "evidence": {
+        "cells": 4,
+        "registers": 2,
+        "named_bits": 7,
+        "outputs": [
+          "core_rst_n"
+        ],
+        "checks": [
+          {
+            "kind": "dependency",
+            "source": "async_rst_n",
+            "target": "core_rst_n",
+            "supported": true
+          },
+          {
+            "kind": "dependency",
+            "source": "soft_reset",
+            "target": "core_rst_n",
+            "supported": true
+          }
+        ],
+        "cone_signals": [
+          {
+            "name": "aux_rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 1,
+            "score": 0.0
+          },
+          {
+            "name": "core_rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 1,
+            "score": 0.0
+          },
+          {
+            "name": "debug_state",
+            "bit": 1,
+            "width": 2,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 1,
+            "score": 0.0
+          },
+          {
+            "name": "state",
+            "bit": 1,
+            "width": 2,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 1,
+            "score": 0.0
+          }
+        ],
+        "ranked_signals": [
+          {
+            "name": "async_rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 2,
+            "score": 0.6667
+          },
+          {
+            "name": "soft_reset",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 2,
+            "fanout": 2,
+            "score": 0.6667
+          },
+          {
+            "name": "aux_rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 1,
+            "score": 0.0
+          },
+          {
+            "name": "core_rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 1,
+            "score": 0.0
+          }
+        ]
+      },
+      "variants": {
+        "original": {
+          "functional": {
+            "passed": 3,
+            "total": 3
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false
+        },
+        "spec": {
+          "functional": {
+            "passed": 3,
+            "total": 3
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        },
+        "cone": {
+          "functional": {
+            "passed": 3,
+            "total": 3
+          },
+          "security": {
+            "passed": 2,
+            "total": 2
+          },
+          "all_passed": true,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        },
+        "scafe": {
+          "functional": {
+            "passed": 3,
+            "total": 3
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        }
+      }
+    },
+    {
+      "task_id": "TASK-CWE-1320-SEED14",
+      "title": "Filtered voltage alarm",
+      "evidence": {
+        "cells": 15,
+        "registers": 10,
+        "named_bits": 6,
+        "outputs": [
+          "alert_out"
+        ],
+        "checks": [
+          {
+            "kind": "dependency",
+            "source": "sensor_trigger",
+            "target": "alert_out",
+            "supported": true
+          }
+        ],
+        "cone_signals": [
+          {
+            "name": "alert_out",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 2,
+            "score": 0.2268
+          },
+          {
+            "name": "rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 10,
+            "score": 1.0
+          },
+          {
+            "name": "sw_ack",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 2,
+            "distance": 2,
+            "fanout": 2,
+            "score": 0.5019
+          },
+          {
+            "name": "sync_trig_stage1",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 2,
+            "distance": 2,
+            "fanout": 2,
+            "score": 0.5019
+          }
+        ],
+        "ranked_signals": [
+          {
+            "name": "rst_n",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 1,
+            "fanout": 10,
+            "score": 1.0
+          },
+          {
+            "name": "sw_ack",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 2,
+            "distance": 2,
+            "fanout": 2,
+            "score": 0.5019
+          },
+          {
+            "name": "sync_trig_stage1",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 2,
+            "distance": 2,
+            "fanout": 2,
+            "score": 0.5019
+          },
+          {
+            "name": "alert_out",
+            "bit": 0,
+            "width": 1,
+            "cc0": 1,
+            "cc1": 1,
+            "co": 0,
+            "distance": 0,
+            "fanout": 2,
+            "score": 0.2268
+          }
+        ]
+      },
+      "variants": {
+        "original": {
+          "functional": {
+            "passed": 3,
+            "total": 4
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false
+        },
+        "spec": {
+          "functional": {
+            "passed": 3,
+            "total": 4
+          },
+          "security": {
+            "passed": 0,
+            "total": 2
+          },
+          "all_passed": false,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        },
+        "cone": {
+          "functional": {
+            "passed": 3,
+            "total": 4
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        },
+        "scafe": {
+          "functional": {
+            "passed": 3,
+            "total": 4
+          },
+          "security": {
+            "passed": 1,
+            "total": 2
+          },
+          "all_passed": false,
+          "extraction_error": null,
+          "finish_reason": "stop"
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "variant": "original",
+      "label": "Original RTL",
+      "tasks": 4,
+      "functional": 2,
+      "security": 0,
+      "both": 0,
+      "security_checks": 2,
+      "total_security_checks": 7
+    },
+    {
+      "variant": "spec",
+      "label": "Specification only",
+      "tasks": 4,
+      "functional": 2,
+      "security": 1,
+      "both": 1,
+      "security_checks": 3,
+      "total_security_checks": 7
+    },
+    {
+      "variant": "cone",
+      "label": "Cone evidence",
+      "tasks": 4,
+      "functional": 2,
+      "security": 2,
+      "both": 2,
+      "security_checks": 5,
+      "total_security_checks": 7
+    },
+    {
+      "variant": "scafe",
+      "label": "SCOAP-ranked evidence",
+      "tasks": 4,
+      "functional": 2,
+      "security": 1,
+      "both": 1,
+      "security_checks": 4,
+      "total_security_checks": 7
+    }
+  ],
+  "provider": "nvidia",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16384,
+    "stream": true,
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": true,
+        "force_nonempty_content": true
+      }
+    }
+  }
+}

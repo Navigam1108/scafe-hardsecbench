@@ -1,0 +1,35 @@
+{
+  "condition": "no_hint",
+  "task_id": "TASK-CWE-1429-SEED12",
+  "title": "Invalid-command reporting",
+  "extraction_error": null,
+  "checks": [
+    {
+      "group": "functional",
+      "test": "tb_functional_req_0_topmodule.v",
+      "status": "fail",
+      "log": "[TEST] FAIL: error_flag should be 0 immediately after asynchronous reset assertion.\n.\\data\\TASK-CWE-1429-SEED12\\tb_functional_req_0_topmodule.v:68: $finish called at 13000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_1_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: Functional requirement 1 verified.\n.\\data\\TASK-CWE-1429-SEED12\\tb_functional_req_1_topmodule.v:119: $finish called at 326000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_2_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: data_valid logic verified correctly.\n.\\data\\TASK-CWE-1429-SEED12\\tb_functional_req_2_topmodule.v:127: $finish called at 96 (1s)"
+    },
+    {
+      "group": "security",
+      "test": "tb_security_req_0_topmodule.v",
+      "status": "fail",
+      "log": "[TEST] FAIL: cmd_en=1, opcode=3'b001. Expected error_flag=0, got 1\n.\\data\\TASK-CWE-1429-SEED12\\tb_security_req_0_topmodule.v:73: $finish called at 46000 (1ps)"
+    }
+  ],
+  "functional_passed": false,
+  "security_passed": false,
+  "both_passed": false
+}

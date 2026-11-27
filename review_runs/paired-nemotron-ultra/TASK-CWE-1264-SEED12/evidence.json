@@ -1,0 +1,114 @@
+{
+  "cells": 130,
+  "registers": 130,
+  "named_bits": 194,
+  "outputs": [
+    "exec_data"
+  ],
+  "checks": [
+    {
+      "kind": "dependency",
+      "source": "mem_secure",
+      "target": "exec_data",
+      "supported": false
+    },
+    {
+      "kind": "dependency",
+      "source": "cpu_priv",
+      "target": "exec_data",
+      "supported": false
+    }
+  ],
+  "cone_signals": [
+    {
+      "name": "exec_data",
+      "bit": 0,
+      "width": 64,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 0,
+      "fanout": 0,
+      "score": 0.4438
+    },
+    {
+      "name": "data_reg",
+      "bit": 0,
+      "width": 64,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 1,
+      "fanout": 1,
+      "score": 0.3333
+    },
+    {
+      "name": "rst_n",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 1,
+      "fanout": 130,
+      "score": 0.6667
+    },
+    {
+      "name": "mem_data",
+      "bit": 0,
+      "width": 64,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 2,
+      "fanout": 1,
+      "score": 0.3333
+    }
+  ],
+  "ranked_signals": [
+    {
+      "name": "rst_n",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 1,
+      "fanout": 130,
+      "score": 0.6667
+    },
+    {
+      "name": "mem_valid",
+      "bit": 0,
+      "width": 1,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 2,
+      "fanout": 65,
+      "score": 0.5574
+    },
+    {
+      "name": "exec_data",
+      "bit": 0,
+      "width": 64,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 0,
+      "fanout": 0,
+      "score": 0.4438
+    },
+    {
+      "name": "data_reg",
+      "bit": 0,
+      "width": 64,
+      "cc0": 1,
+      "cc1": 1,
+      "co": 0,
+      "distance": 1,
+      "fanout": 1,
+      "score": 0.3333
+    }
+  ]
+}

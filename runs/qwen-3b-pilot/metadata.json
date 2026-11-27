@@ -1,0 +1,17 @@
+{
+  "upstream_commit": "d4ce6771003b86eaca43769900fae7600069a8ff",
+  "manifest_sha256": "a587a659594cfd5ae7fdae91b36ee0f3eaac218bec0cf0a50266509efcca5ebf",
+  "iverilog": "Icarus Verilog version 14.0 (devel) (s20251012-118-g95f02bdaa-dirty)",
+  "mode": "generation",
+  "generation": {
+    "model_file": "qwen-3b-verified.gguf",
+    "model_sha256": "4a188102020e9c9530b687fd6400f775c45e90a0d7baafe65bd0a36963fbb7ba",
+    "runtime": "version: 1.0.0-dev (build 12603, commit 6792507b7)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "sampling": {
+      "seed": 42,
+      "temperature": 0,
+      "max_tokens": 900
+    },
+    "device": "CPU"
+  }
+}

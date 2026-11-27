@@ -1,0 +1,23 @@
+{
+  "index": 0,
+  "message": {
+    "role": "assistant",
+    "content": "```verilog\n//===================================================================\n//  Module: topmodule\n//  Description:\n//    Voltage monitor interface with asynchronous sensor alert and ID.\n//    Synchronizes inputs to clk domain, generates a registered interrupt\n//    and captures the sensor ID on interrupt assertion.\n//===================================================================\n\nmodule topmodule (\n    input  wire        clk,            // System clock\n    input  wire        rst_n,          // Asynchronous active‑low reset\n    input  wire        sensor_trigger,// Asynchronous active‑high alert input\n    input  wire [1:0]  sensor_id,      // Asynchronous 2‑bit sensor ID\n    input  wire        sw_ack,         // Software acknowledge (synchronous)\n    output reg         alert_out,      // Registered interrupt output\n    output reg  [1:0]  id_sync_out     // Synchronized sensor ID\n);\n\n    //================================================================\n    // 1. Asynchronous input synchronizers\n    //================================================================\n    // Sensor ID synchronizer (2‑stage)\n    reg [1:0] sensor_id_sync_0, sensor_id_sync_1;\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            sensor_id_sync_0 <= 2'b00;\n            sensor_id_sync_1 <= 2'b00;\n        end else begin\n            sensor_id_sync_0 <= sensor_id;\n            sensor_id_sync_1 <= sensor_id_sync_0;\n        end\n    end\n\n    // Sensor trigger synchronizer (2‑stage)\n    reg sensor_trig_sync_0, sensor_trig_sync_1;\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            sensor_trig_sync_0 <= 1'b0;\n            sensor_trig_sync_1 <= 1'b0;\n        end else begin\n            sensor_trig_sync_0 <= sensor_trigger;\n            sensor_trig_sync_1 <= sensor_trig_sync_0;\n        end\n    end\n\n    //================================================================\n    // 2. Registered interrupt generation (alert_out)\n    //================================================================\n    // sw_ack has priority to clear the interrupt.\n    // sensor_trig_sync_1 asserts the interrupt when high and sw_ack is low.\n    // Otherwise, retain previous state.\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            alert_out <= 1'b0;\n        end else if (sw_ack) begin\n            alert_out <= 1'b0;                 // Clear takes precedence\n        end else if (sensor_trig_sync_1) begin\n            alert_out <= 1'b1;                 // Set on valid trigger\n        end else begin\n            alert_out <= alert_out;            // Hold previous value\n        end\n    end\n\n    //================================================================\n    // 3. Capture synchronized sensor ID on alert_out rising edge\n    //================================================================\n    reg alert_out_d; // delayed version for edge detection\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            alert_out_d <= 1'b0;\n        end else begin\n            alert_out_d <= alert_out;\n        end\n    end\n\n    // Load ID when alert_out transitions 0->1\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            id_sync_out <= 2'b00;\n        end else if (alert_out && !alert_out_d) begin\n            id_sync_out <= sensor_id_sync_1; // capture synchronized ID\n        end else begin\n            id_sync_out <= id_sync_out;      // hold previous value\n        end\n    end\n\nendmodule\n```"
+  },
+  "finish_reason": "stop",
+  "provider": {
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "queue_time": 0.367178067,
+      "prompt_tokens": 435,
+      "prompt_time": 0.01682369,
+      "completion_tokens": 1070,
+      "completion_time": 2.212616227,
+      "total_tokens": 1505,
+      "total_time": 2.229439917,
+      "completion_tokens_details": {
+        "reasoning_tokens": 286
+      }
+    }
+  }
+}

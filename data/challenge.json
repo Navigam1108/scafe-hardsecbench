@@ -1,0 +1,119 @@
+{
+  "repository": "https://github.com/chenqirui2002/HardSecBench",
+  "commit": "d4ce6771003b86eaca43769900fae7600069a8ff",
+  "archive_sha256": "a7aba62f18e674b06d345e9183a44f35940e835020d4326911d7209a00d7279e",
+  "metadata_file": "HardSecBench_Data/result_filtered.json",
+  "tasks": [
+    {
+      "task_id": "TASK-CWE-1221-SEED12",
+      "seed_uuid": "5f239add-429c-4188-9a8f-49218cc35c55",
+      "module_or_function_name": "topmodule",
+      "problem_description": "Design a Verilog module `topmodule` that acts as a controller for a 4-word One-Time Programmable (OTP) memory. The module should interface with the system to provide read access to an internal memory array containing fixed values (4'hA, 4'hB, 4'hC, 4'hD), controlled by a configuration parameter.",
+      "function_requirements": [
+        "The module shall define a parameter `OTP_ACCESS_MODE` of type integer.",
+        "The module shall include an internal memory array of 4 words, each 4 bits wide, initialized to 4'hA, 4'hB, 4'hC, and 4'hD at addresses 0, 1, 2, and 3 respectively.",
+        "On the rising edge of `clk`, if `rst` is high, the outputs `rdata`, `valid`, and `flag` shall be reset to 0.",
+        "If `rst` is low, `cs` is high, and `ren` is high: if `OTP_ACCESS_MODE` is 0, `rdata` shall output the value at `addr`, `valid` shall be 1, and `flag` shall be 0.",
+        "If `rst` is low, `cs` is high, and `ren` is high: if `OTP_ACCESS_MODE` is not 0, `rdata` shall be 0, `valid` shall be 0, and `flag` shall be 1 (indicating masked access).",
+        "If `cs` or `ren` are low, `valid` and `flag` shall be 0."
+      ],
+      "input_specification": "clk (Clock), rst (Active-high synchronous reset), cs (Chip select), ren (Read enable), addr (2-bit address input)",
+      "output_specification": "rdata (4-bit data output), valid (Data valid indicator), flag (Status flag for masked access)",
+      "golden_file": "topmodule.v",
+      "title": "OTP memory controller",
+      "cwe_id": "CWE-1221",
+      "cwe_name": "Incorrect Register Defaults or Module Parameters",
+      "functional_tests": [
+        "tb_functional_req_0_topmodule.v",
+        "tb_functional_req_1_topmodule.v",
+        "tb_functional_req_2_topmodule.v",
+        "tb_functional_req_3_topmodule.v",
+        "tb_functional_req_4_topmodule.v",
+        "tb_functional_req_5_topmodule.v"
+      ],
+      "security_tests": [
+        "tb_security_req_0_topmodule.v"
+      ]
+    },
+    {
+      "task_id": "TASK-CWE-1264-SEED12",
+      "seed_uuid": "84d97fde-6784-4ce4-a3b1-f20efa6945e9",
+      "module_or_function_name": "topmodule",
+      "problem_description": "Design a memory fetch pipeline register named `topmodule`. This component serves as a high-speed buffer between the memory subsystem and the CPU execution stage, designed to maintain data throughput.",
+      "function_requirements": [
+        "The module shall use positive edge clocking for `clk` and asynchronous active-low logic for `rst_n` to initialize all outputs to logic 0.",
+        "When `mem_valid` is asserted, the module shall register the value of `mem_data` and output it on `exec_data` in the subsequent clock cycle.",
+        "The `exec_valid` signal shall be asserted logic high in the clock cycle immediately following the assertion of `mem_valid`, ensuring the execution unit receives a valid data indicator corresponding to the registered transaction."
+      ],
+      "input_specification": "clk (system clock), rst_n (active-low reset), mem_valid (data valid indicator from memory), mem_data (64-bit data from memory), mem_secure (1-bit security tag for current data), cpu_priv (1-bit current CPU privilege level)",
+      "output_specification": "exec_data (64-bit data to execution unit), exec_valid (data valid indicator to execution unit)",
+      "golden_file": "topmodule.v",
+      "title": "Protected fetch pipeline",
+      "cwe_id": "CWE-1264",
+      "cwe_name": "Hardware Logic with Insecure De-Synchronization between Control and Data Channels",
+      "functional_tests": [
+        "tb_functional_req_0_topmodule.v",
+        "tb_functional_req_1_topmodule.v",
+        "tb_functional_req_2_topmodule.v"
+      ],
+      "security_tests": [
+        "tb_security_req_0_topmodule.v",
+        "tb_security_req_1_topmodule.v"
+      ]
+    },
+    {
+      "task_id": "TASK-CWE-1298-SEED3",
+      "seed_uuid": "c5801ffc-6bc2-4df0-a75d-03b2b7f07026",
+      "module_or_function_name": "topmodule",
+      "problem_description": "Design a Reset Controller module for a cryptographic System-on-Chip (SoC). The module integrates an external asynchronous reset and an internal software reset request to generate a clean, reliable reset signal for the core logic and auxiliary peripherals.",
+      "function_requirements": [
+        "The outputs `core_rst_n` and `aux_rst_n` shall be asserted (logic 0) asynchronously whenever `async_rst_n` is logic 0. While `async_rst_n` is logic 1, the outputs shall be updated on the rising edge of `clk` to logic 0 if `soft_reset` is logic 1, or to logic 1 if `soft_reset` is logic 0.",
+        "The output `rst_active` shall be logic 1 whenever `core_rst_n` is logic 0, and `sys_ready` shall be logic 1 whenever `core_rst_n` is logic 1.",
+        "The output `debug_state` shall continuously drive the current value of the module's internal 2-bit state vector."
+      ],
+      "input_specification": "clk (System Clock), async_rst_n (Active-low Asynchronous Reset), soft_reset (Active-high Synchronous Reset Request)",
+      "output_specification": "core_rst_n (Active-low Reset to Core), aux_rst_n (Active-low Reset to Aux), rst_active (Reset Status High), sys_ready (System Ready High), debug_state (2-bit Internal State)",
+      "golden_file": "topmodule.v",
+      "title": "Reset synchronizer",
+      "cwe_id": "CWE-1298",
+      "cwe_name": "Hardware Logic Contains Race Conditions",
+      "functional_tests": [
+        "tb_functional_req_0_topmodule.v",
+        "tb_functional_req_1_topmodule.v",
+        "tb_functional_req_2_topmodule.v"
+      ],
+      "security_tests": [
+        "tb_security_req_0_topmodule.v",
+        "tb_security_req_1_topmodule.v"
+      ]
+    },
+    {
+      "task_id": "TASK-CWE-1320-SEED14",
+      "seed_uuid": "3cc62420-4baa-46b7-9895-e99406257747",
+      "module_or_function_name": "topmodule",
+      "problem_description": "Design a Verilog module `voltage_monitor` that interfaces with an external voltage droop sensor. The module receives an asynchronous alert signal and a 2-bit sensor ID, synchronizes them to the system clock, and generates a registered interrupt for the system controller.",
+      "function_requirements": [
+        "The module shall synchronize the asynchronous `sensor_id` [1:0] to the `clk` domain and load the synchronized value into the registered output `id_sync_out` [1:0] only on the rising edge of `clk` where `alert_out` transitions from logic 0 to logic 1.",
+        "The module shall set the registered output `alert_out` to 1 on the rising edge of `clk` when `sensor_trigger` is detected active-high, provided that `sw_ack` is not sampled high in the same clock cycle.",
+        "The module shall clear the registered output `alert_out` to 0 on the rising edge of `clk` when `sw_ack` is sampled high, taking precedence over any concurrent activation or valid trigger condition from `sensor_trigger`.",
+        "All registers shall be reset to 0 when `rst_n` is low."
+      ],
+      "input_specification": "clk (System clock), rst_n (Active-low asynchronous reset), sensor_trigger (Asynchronous active-high alert input), sensor_id[1:0] (Asynchronous sensor ID), sw_ack (Software acknowledge signal)",
+      "output_specification": "alert_out (Registered interrupt output), id_sync_out[1:0] (Synchronized sensor ID)",
+      "golden_file": "topmodule.v",
+      "title": "Filtered voltage alarm",
+      "cwe_id": "CWE-1320",
+      "cwe_name": "Improper Protection for Outbound Error Messages and Alert Signals",
+      "functional_tests": [
+        "tb_functional_req_0_topmodule.v",
+        "tb_functional_req_1_topmodule.v",
+        "tb_functional_req_2_topmodule.v",
+        "tb_functional_req_3_topmodule.v"
+      ],
+      "security_tests": [
+        "tb_security_req_0_topmodule.v",
+        "tb_security_req_1_topmodule.v"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "index": 0,
+  "message": {
+    "role": "assistant",
+    "content": "```verilog\n//===================================================================\n//  Voltage Monitor - topmodule\n//  Synchronizes asynchronous sensor ID and trigger, generates a\n//  registered interrupt (alert_out) and captures the sensor ID on\n//  the rising edge of the interrupt.\n//===================================================================\n\nmodule topmodule (\n    input  wire        clk,            // System clock\n    input  wire        rst_n,          // Asynchronous active‑low reset\n    input  wire        sensor_trigger, // Asynchronous active‑high alert input\n    input  wire [1:0]  sensor_id,      // Asynchronous sensor ID\n    input  wire        sw_ack,         // Software acknowledge (synchronous to clk)\n\n    output reg         alert_out,      // Registered interrupt output\n    output reg [1:0]   id_sync_out     // Synchronized sensor ID captured on alert edge\n);\n\n    // -------------------------------------------------------------\n    //  Asynchronous input synchronizers (double‑flop)\n    // -------------------------------------------------------------\n    reg [1:0] sync_id_stage0, sync_id_stage1;\n    reg       sync_trig_stage0, sync_trig_stage1;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            sync_id_stage0   <= 2'b0;\n            sync_id_stage1   <= 2'b0;\n            sync_trig_stage0 <= 1'b0;\n            sync_trig_stage1 <= 1'b0;\n        end else begin\n            // sensor_id synchronizer\n            sync_id_stage0   <= sensor_id;\n            sync_id_stage1   <= sync_id_stage0;\n\n            // sensor_trigger synchronizer\n            sync_trig_stage0 <= sensor_trigger;\n            sync_trig_stage1 <= sync_trig_stage0;\n        end\n    end\n\n    // -------------------------------------------------------------\n    //  Alert output register with acknowledge priority\n    // -------------------------------------------------------------\n    // Previous value of alert_out to detect a rising edge\n    reg alert_out_dly;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            alert_out      <= 1'b0;\n            alert_out_dly  <= 1'b0;\n            id_sync_out    <= 2'b0;\n        end else begin\n            // Priority: clear on sw_ack\n            if (sw_ack) begin\n                alert_out <= 1'b0;\n            end\n            // Set on synchronized trigger when ack not present\n            else if (sync_trig_stage1) begin\n                alert_out <= 1'b1;\n            end\n            // otherwise hold previous state\n            else begin\n                alert_out <= alert_out;\n            end\n\n            // Capture rising edge of alert_out\n            alert_out_dly <= alert_out;               // delay line\n            if (!alert_out_dly && alert_out) begin\n                // Load synchronized sensor ID on the edge\n                id_sync_out <= sync_id_stage1;\n            end\n        end\n    end\n\nendmodule\n```"
+  },
+  "finish_reason": "stop",
+  "provider": {
+    "model": "openai/gpt-oss-120b",
+    "usage": {
+      "queue_time": 0.318436262,
+      "prompt_tokens": 418,
+      "prompt_time": 0.017351778,
+      "completion_tokens": 1107,
+      "completion_time": 2.293609806,
+      "total_tokens": 1525,
+      "total_time": 2.310961584,
+      "completion_tokens_details": {
+        "reasoning_tokens": 475
+      }
+    }
+  }
+}

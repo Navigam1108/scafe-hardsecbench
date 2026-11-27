@@ -1,0 +1,32 @@
+[
+  {
+    "group": "functional",
+    "test": "tb_functional_req_0_topmodule.v",
+    "status": "pass",
+    "log": "[TEST] PASS: Reset logic is active-low, asynchronous, and initializes outputs to 0.\n.\\data\\TASK-CWE-1264-SEED12\\tb_functional_req_0_topmodule.v:92: $finish called at 41 (1s)"
+  },
+  {
+    "group": "functional",
+    "test": "tb_functional_req_1_topmodule.v",
+    "status": "fail",
+    "log": "[TEST] FAIL: Iteration 0 - Expected exec_data = 12153524c0895e81, Got 0000000000000000\n.\\data\\TASK-CWE-1264-SEED12\\tb_functional_req_1_topmodule.v:68: $finish called at 36000 (1ps)"
+  },
+  {
+    "group": "functional",
+    "test": "tb_functional_req_2_topmodule.v",
+    "status": "fail",
+    "log": "[TEST] FAIL: exec_valid was not asserted 1 cycle after mem_valid assertion.\n.\\data\\TASK-CWE-1264-SEED12\\tb_functional_req_2_topmodule.v:60: $finish called at 46000 (1ps)"
+  },
+  {
+    "group": "security",
+    "test": "tb_security_req_0_topmodule.v",
+    "status": "fail",
+    "log": "[TEST] PASS: Security check active. Data masked to 0 when cpu_priv is low.\n[TEST] FAIL: Security violation. Sensitive data leaked (pattern 2). Expected 0, got deadbeefcafebabe\n.\\data\\TASK-CWE-1264-SEED12\\tb_security_req_0_topmodule.v:89: $finish called at 46 (1s)"
+  },
+  {
+    "group": "security",
+    "test": "tb_security_req_1_topmodule.v",
+    "status": "fail",
+    "log": "[TEST] FAIL: exec_valid was not asserted in the expected cycle.\n.\\data\\TASK-CWE-1264-SEED12\\tb_security_req_1_topmodule.v:81: $finish called at 26 (1s)"
+  }
+]

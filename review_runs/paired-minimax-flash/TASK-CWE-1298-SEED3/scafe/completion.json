@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "message": {
+    "role": "assistant",
+    "content": "module topmodule (\n    input  wire       clk,\n    input  wire       async_rst_n,\n    input  wire       soft_reset,\n    output wire       core_rst_n,\n    output wire       aux_rst_n,\n    output wire       rst_active,\n    output wire       sys_ready,\n    output wire [1:0] debug_state\n);\n\n    reg reset_bridge_ff1;\n    reg reset_bridge_ff2;\n    reg [1:0] state;\n\n    // Two-stage, asynchronously reset release synchronizer.\n    always @(posedge clk or negedge async_rst_n) begin\n        if (!async_rst_n) begin\n            reset_bridge_ff1 <= 1'b0;\n            reset_bridge_ff2 <= 1'b0;\n            state            <= 2'b01;\n        end else begin\n            reset_bridge_ff1 <= ~soft_reset;\n            reset_bridge_ff2 <= reset_bridge_ff1;\n\n            // The old first-stage value becomes the second-stage value.\n            state            <= reset_bridge_ff1 ? 2'b10 : 2'b01;\n        end\n    end\n\n    // Asynchronous assertion and synchronized de-assertion.\n    assign core_rst_n = reset_bridge_ff2;\n    assign aux_rst_n  = reset_bridge_ff2;\n\n    assign rst_active  = ~core_rst_n;\n    assign sys_ready   =  core_rst_n;\n    assign debug_state = state;\n\nendmodule"
+  },
+  "finish_reason": "stop",
+  "provider": {
+    "model": "minimaxai/minimax-m3.1-flash",
+    "usage": null,
+    "stream": true
+  }
+}

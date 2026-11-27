@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "message": {
+    "role": "assistant",
+    "content": "module topmodule (\n    input  wire       clk,\n    input  wire       rst_n,\n    input  wire       sensor_trigger,\n    input  wire [1:0] sensor_id,\n    input  wire       sw_ack,\n    output reg        alert_out,\n    output reg [1:0]  id_sync_out\n);\n\n    reg [1:0] sync_id_stage0;\n    reg [1:0] sync_id_stage1;\n    reg       sync_trig_stage0;\n    reg       sync_trig_stage1;\n    reg [2:0] trigger_high_count;\n\n    wire trigger_valid;\n\n    assign trigger_valid = sync_trig_stage1 &&\n                           (trigger_high_count == 3'd3);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            sync_id_stage0    <= 2'b00;\n            sync_id_stage1    <= 2'b00;\n            sync_trig_stage0  <= 1'b0;\n            sync_trig_stage1  <= 1'b0;\n            trigger_high_count <= 3'd0;\n            alert_out         <= 1'b0;\n            id_sync_out       <= 2'b00;\n        end else begin\n            sync_id_stage0   <= sensor_id;\n            sync_id_stage1   <= sync_id_stage0;\n            sync_trig_stage0 <= sensor_trigger;\n            sync_trig_stage1 <= sync_trig_stage0;\n\n            if (!sync_trig_stage1) begin\n                trigger_high_count <= 3'd0;\n            end else if (trigger_high_count != 3'd3) begin\n                trigger_high_count <= trigger_high_count + 3'd1;\n            end\n\n            if (sw_ack) begin\n                alert_out <= 1'b0;\n            end else if (trigger_valid) begin\n                alert_out <= 1'b1;\n            end\n\n            if (!alert_out && trigger_valid && !sw_ack) begin\n                id_sync_out <= sync_id_stage1;\n            end\n        end\n    end\n\nendmodule"
+  },
+  "finish_reason": "stop",
+  "provider": {
+    "model": "minimaxai/minimax-m3.1-flash",
+    "usage": null,
+    "stream": true
+  }
+}

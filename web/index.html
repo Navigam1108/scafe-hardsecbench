@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run and inspect hardware-security experiments.">
+  <title>Silicon Lab · Research workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/review.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#rtl-review" data-project="rtl-review">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Silicon Lab<small>Research workspace</small></span>
+    </a>
+    <nav aria-label="Projects">
+      <p class="nav-label">Projects</p>
+      <a class="nav-link current" href="#rtl-review" data-project="rtl-review" aria-current="page">
+        <span class="project-icon" aria-hidden="true">▦</span> RTL Review
+      </a>
+      <a class="nav-link" href="#hardsecbench" data-project="hardsecbench">
+        <span class="project-icon" aria-hidden="true">▤</span> HardSecBench
+      </a>
+      <a class="nav-link" href="#scafe" data-project="scafe">
+        <span class="project-icon" aria-hidden="true">◇</span> SCAFE
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="local-icon" aria-hidden="true">▣</div>
+      <div>Local workspace<small>Yosys · Icarus Verilog</small></div>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div class="breadcrumbs">Projects <span aria-hidden="true">/</span> <strong id="breadcrumb">RTL Review</strong></div>
+      <button class="button connect-button" id="connection" type="button"><span class="dot"></span><span id="connection-text">Connect Groq</span></button>
+    </header>
+    <div id="app" class="content" aria-busy="true">
+      <p role="status" class="loading">Loading your projects…</p>
+    </div>
+  </main>
+
+  <dialog id="connect-dialog" aria-labelledby="connect-title">
+    <div class="dialog-head">
+      <div><p class="kicker">Cloud provider</p><h2 id="connect-title">Connect Groq</h2></div>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close">×</button></form>
+    </div>
+    <p>Paste a GroqCloud API key. The local server keeps it in memory for this session.</p>
+    <form id="connect-form" autocomplete="off">
+      <label for="groq-key">Groq API key</label>
+      <input id="groq-key" type="password" placeholder="gsk_…" autocomplete="off" required maxlength="512">
+      <p class="form-error" id="connect-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Get a Groq key</a>
+        <button type="submit" class="button primary" id="connect-submit">Connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <div><p class="kicker" id="detail-eyebrow">Benchmark run</p><h2 id="detail-title">Run details</h2></div>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close">×</button></form>
+    </div>
+    <div id="detail-body"></div>
+  </dialog>
+</body>
+</html>

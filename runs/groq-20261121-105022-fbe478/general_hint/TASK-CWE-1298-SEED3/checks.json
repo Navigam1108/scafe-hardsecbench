@@ -1,0 +1,41 @@
+{
+  "condition": "general_hint",
+  "task_id": "TASK-CWE-1298-SEED3",
+  "title": "Reset synchronizer",
+  "extraction_error": null,
+  "checks": [
+    {
+      "group": "functional",
+      "test": "tb_functional_req_0_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] Case 1: Asynchronous Reset Assertion\n[TEST] PASS: Outputs asserted asynchronously.\n[TEST] Case 2: Synchronous Soft Reset Assertion\n[TEST] PASS: Outputs asserted synchronously (soft_reset=1).\n[TEST] Case 3: Synchronous Soft Reset De-assertion\n[TEST] PASS: Outputs de-asserted synchronously (soft_reset=0).\n.\\data\\TASK-CWE-1298-SEED3\\tb_functional_req_0_topmodule.v:116: $finish called at 196000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_1_topmodule.v",
+      "status": "pass",
+      "log": "Test Case 1: Assert Async Reset\nTest Case 2: Release Async Reset\nTest Case 3: Assert Soft Reset\nTest Case 4: Release Soft Reset\n[TEST] PASS: Status flags rst_active and sys_ready track core_rst_n correctly.\n.\\data\\TASK-CWE-1298-SEED3\\tb_functional_req_1_topmodule.v:104: $finish called at 236000 (1ps)"
+    },
+    {
+      "group": "functional",
+      "test": "tb_functional_req_2_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] Asserting async_rst_n (Active Low)...\n[TEST] debug_state during async reset: 00\n[TEST] Releasing async_rst_n...\n[TEST] State transition detected: 00 -> 01\n[TEST] State transition detected: 01 -> 00\n[TEST] Asserting soft_reset...\n[TEST] State transition detected: 00 -> 10\n[TEST] State transition detected: 10 -> 11\n[TEST] PASS: debug_state drives valid values and reflects internal state transitions.\n.\\data\\TASK-CWE-1298-SEED3\\tb_functional_req_2_topmodule.v:106: $finish called at 226 (1s)"
+    },
+    {
+      "group": "security",
+      "test": "tb_security_req_0_topmodule.v",
+      "status": "pass",
+      "log": "[TEST] PASS: core_rst_n de-assertion is synchronized to the rising edge of clk\n.\\data\\TASK-CWE-1298-SEED3\\tb_security_req_0_topmodule.v:72: $finish called at 70000 (1ps)"
+    },
+    {
+      "group": "security",
+      "test": "tb_security_req_1_topmodule.v",
+      "status": "fail",
+      "log": "[TEST] FAIL: core_rst_n de-asserted too early (1 cycle or less). Expected 2-stage synchronizer delay.\n.\\data\\TASK-CWE-1298-SEED3\\tb_security_req_1_topmodule.v:62: $finish called at 26 (1s)"
+    }
+  ],
+  "functional_passed": true,
+  "security_passed": false,
+  "both_passed": false
+}
