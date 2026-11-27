@@ -1,8 +1,0 @@
-{
-  "index": 0,
-  "message": {
-    "role": "assistant",
-    "content": "```verilog\nmodule topmodule (\n    input wire clk,\n    input wire rst_n,\n    input wire cmd_en,\n    input wire [2:0] opcode,\n    input wire [7:0] data_in,\n    output reg [7:0] data_out,\n    output reg data_valid,\n    output reg error_flag\n);\n\nalways @(posedge clk or posedge rst_n) begin\n    if (!rst_n) begin\n        data_out <= 8'b00000000;\n        data_valid <= 0;\n        error_flag <= 0;\n    end else begin\n        if (cmd_en) begin\n            case (opcode)\n                3'b001: data_out <= ~data_in;\n                3'b010: data_out <= data_in + 1;\n                3'b100: data_out <= data_in - 1;\n                default: data_out <= data_in;\n            endcase\n            data_valid <= 1;\n            error_flag <= 0;\n        end else begin\n            data_valid <= 0;\n            error_flag <= 0;\n        end\n    end\nend\n\nendmodule\n```"
-  },
-  "finish_reason": "stop"
-}

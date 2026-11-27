@@ -6,4 +6,3 @@
 *.md text eol=lf
 # Preserve the hashed upstream inputs and saved starting RTL byte-for-byte.
 /data/** -text
-/runs/groq-20261121-105022-fbe478/no_hint/**/candidate.v -text

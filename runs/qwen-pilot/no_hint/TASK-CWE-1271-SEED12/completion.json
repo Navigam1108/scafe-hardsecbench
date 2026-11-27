@@ -1,8 +1,0 @@
-{
-  "index": 0,
-  "message": {
-    "role": "assistant",
-    "content": "```verilog\nmodule topmodule (\n    input wire clk,\n    input wire rst,\n    input wire chip_en,\n    input wire write_en,\n    input wire data_in,\n    input wire irq_in,\n    output reg irq_out,\n    output reg mask_out\n);\n\nreg [1:0] mask_reg;\n\nalways @(posedge clk or posedge rst) begin\n    if (rst) begin\n        mask_reg <= 2'b00;\n    end else if (chip_en && write_en) begin\n        mask_reg <= data_in;\n    end\nend\n\nalways @(posedge clk or posedge rst) begin\n    if (rst) begin\n        irq_out <= 1'b0;\n    end else if (chip_en && irq_in && mask_reg == 2'b00) begin\n        irq_out <= 1'b1;\n    end else begin\n        irq_out <= 1'b0;\n    end\nend\n\nalways @(posedge clk or posedge rst) begin\n    if (rst) begin\n        mask_out <= mask_reg;\n    end else begin\n        mask_out <= mask_reg;\n    end\nend\n\nendmodule\n```"
-  },
-  "finish_reason": "stop"
-}

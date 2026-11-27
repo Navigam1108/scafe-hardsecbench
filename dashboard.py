@@ -17,7 +17,7 @@ from bench import (
 )
 from groq_client import DEFAULT_MODEL, MODELS, SAMPLING, GroqClient, GroqError
 from nvidia_client import NVIDIA_MODELS, NvidiaClient
-from rtl_review import ARMS, CONFIG, REPAIR_LIMIT, REVIEW_RUNS, run_experiment
+from rtl_review import ARMS, CONFIG, REPAIR_LIMIT, REVIEW_RUNS, baseline_input_dir, run_experiment
 
 
 RUNS = ROOT / "runs"
@@ -328,7 +328,8 @@ def review_result(parts):
     task = next(case for case in result["cases"] if case["task_id"] == task_id)
     if arm == "original":
         meta = read_json(directory / "metadata.json")
-        source = RUNS / meta["baseline_run"] / meta["baseline_condition"] / task["task_id"] / "candidate.v"
+        baseline = baseline_input_dir(meta["baseline_run"])
+        source = baseline / meta["baseline_condition"] / task["task_id"] / "candidate.v"
         checks = directory / task["task_id"] / "original_checks.json"
     elif arm in ARMS:
         location = directory / task["task_id"] / arm

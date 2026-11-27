@@ -17,6 +17,7 @@ from scafe_analysis import analyze
 
 CONFIG = ROOT / "data" / "review.json"
 REVIEW_RUNS = ROOT / "review_runs"
+REVIEW_INPUTS = ROOT / "data" / "review_inputs"
 REPAIR_LIMIT = 2048
 ARMS = {
     "spec": "Specification only",
@@ -25,10 +26,15 @@ ARMS = {
 }
 
 
+def baseline_input_dir(run_id):
+    bundled = REVIEW_INPUTS / run_id
+    return bundled if bundled.is_dir() else ROOT / "runs" / run_id
+
+
 def inputs():
     config = read_json(CONFIG)
     suite_path = SUITES["challenge"]
-    baseline = ROOT / "runs" / config["baseline_run"]
+    baseline = baseline_input_dir(config["baseline_run"])
     if read_json(baseline / "metadata.json")["manifest_sha256"] != sha256(suite_path):
         raise ValueError("The saved starting designs belong to a different Challenge manifest.")
     tasks = read_json(suite_path)["tasks"]

@@ -1,7 +1,0 @@
-{
-  "suite": "challenge",
-  "upstream_commit": "d4ce6771003b86eaca43769900fae7600069a8ff",
-  "manifest_sha256": "149244cbc5030cbde6bbfd26f9090ad611a292cba299f28281782a2b0f60fa4f",
-  "iverilog": "Icarus Verilog version 14.0 (devel) (s20251012-118-g95f02bdaa-dirty)",
-  "mode": "reference"
-}

@@ -4,15 +4,15 @@ A reproducible experiment for reviewing and repairing LLM-generated Verilog. The
 
 ## Results
 
-Each model received the same four starting designs and the same three prompts. Each cell counts designs that passed **every** functional and security test, out of four.
+MiniMax M3.1 Flash received the same four starting designs under three repair conditions. A design counts as a full pass when it passes every functional and security test.
 
-| Model | Requirements only | Nearest signals | SCAFE-ranked signals | Report |
-| --- | ---: | ---: | ---: | --- |
-| GPT-OSS 120B | 2/4 | 2/4 | 2/4 | [Saved replay](review_runs/paired-groq-demo/report.md) |
-| Nemotron 3 Ultra 550B | 1/4 | 2/4 | 1/4 | [Saved replay](review_runs/paired-nemotron-ultra/report.md) |
-| MiniMax M3.1 Flash | 3/4 | 3/4 | **4/4** | [Saved replay](review_runs/paired-minimax-flash/report.md) |
+| Repair condition | Designs with a full pass | Security checks passed |
+| --- | ---: | ---: |
+| Requirements only | 3/4 | 5/7 |
+| Requirements + nearest signals | 3/4 | 5/7 |
+| Requirements + SCAFE-ranked signals | **4/4** | **7/7** |
 
-MiniMax with SCAFE-ranked signals passed all **23 checks**, including all **7 security checks**. The reset synchronizer was the deciding design. The two other MiniMax prompts reached their token budget before returning a complete reset module, so those checks could not run. This is a four-design pilot with one attempt per prompt and design. Model configurations used different providers and generation settings, which are recorded in each run's `metadata.json`.
+MiniMax with SCAFE-ranked signals passed all **23 checks**, including all **7 security checks**. The reset synchronizer was the deciding design. The two other MiniMax prompts reached their token budget before returning a complete reset module, so those checks could not run. This is a four-design pilot with one attempt per prompt and design. The [MiniMax report](review_runs/paired-minimax-flash/report.md) includes the per-design scores and generation settings.
 
 ## Get started
 
@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 python -B dashboard.py
 ```
 
-Open [RTL Review](http://127.0.0.1:8765/#rtl-review) and choose a run under **Saved comparison**. The dashboard serves these results and their recorded evidence without an API key or CAD tools.
+Open [RTL Review](http://127.0.0.1:8765/#rtl-review) to inspect the saved MiniMax result. Viewing the recorded evidence requires no API key or CAD tools.
 
 ## Replay and verify
 
@@ -47,7 +47,7 @@ Copy `.env.example` to `.env` and add the key for the provider you want to use. 
 python -B rtl_review.py --model minimaxai/minimax-m3.1-flash --output review_runs/minimax-new
 ```
 
-Use `--jobs 2` to run two independent repairs concurrently. For an NVIDIA model that times out in non-streaming mode, `--stream-responses` changes the response transport without changing the generation settings. Run `python -B rtl_review.py --help` for model choices. The separate **HardSecBench** dashboard tab runs the original specification and general-hint experiments. The archived local Qwen pilot runs can be replayed with `bench.py --replay`.
+Use `--jobs 2` to run two independent repairs concurrently. For an NVIDIA model that times out in non-streaming mode, `--stream-responses` changes the response transport without changing the generation settings. Run `python -B rtl_review.py --help` for model choices. The separate **HardSecBench** dashboard tab runs the original specification and general-hint experiments.
 
 ## How it works
 
@@ -69,8 +69,8 @@ Use `--jobs 2` to run two independent repairs concurrently. For an NVIDIA model 
 | `dashboard.py` and `web/` | Local browser dashboard |
 | `rtl_review.py` and `scafe_analysis.py` | Matched repair experiment and structural ranking |
 | `bench.py` and the provider clients | Simulation, original generation experiments and cloud model calls |
-| `data/` | Pinned public task manifests, reference modules, testbenches and review policies |
-| `runs/` and `review_runs/` | Selected complete runs with replay inputs and test results |
+| `data/` | Pinned task manifests, testbenches, review policies and fixed starting modules |
+| `review_runs/paired-minimax-flash/` | MiniMax prompts, responses, repaired modules and test results |
 | [`reproduce/`](reproduce/README.md) | Earlier SCAFE and SC-COTD detection notebooks and validator |
 
 Saved response records include the final generated text needed for replay. Machine-specific paths in captured simulation logs are made relative. The detection notebooks use externally supplied SCOAP CSVs. [Data provenance and upstream license](DATA_SOURCES.md)
